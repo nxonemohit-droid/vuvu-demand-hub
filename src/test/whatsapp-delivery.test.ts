@@ -8,4 +8,10 @@ describe("WhatsApp recipient delivery evidence", () => {
   it("does not treat a manual send record as provider acceptance", () => {
     expect(whatsappSendLabel("sent", null)).toBe("Manually marked sent · delivery unknown");
   });
+  it("shows Delivered only when a delivered receipt exists", () => {
+    expect(whatsappSendLabel("sent", "wamid.delivered", "delivered")).toBe("Delivered");
+  });
+  it("shows Read when the recipient read receipt exists", () => {
+    expect(whatsappSendLabel("sent", "wamid.read", "read")).toBe("Read");
+  });
 });

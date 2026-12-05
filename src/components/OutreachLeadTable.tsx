@@ -51,7 +51,7 @@ const waText = (lead: OutreachLead) => {
 
 const StatusCell = ({ send, onView }: { send?: SendRow | undefined; onView: () => void }) => {
   if (!send) return <span className="text-xs text-muted-foreground">Nahi bheja</span>;
-  const label = send.channel === "whatsapp" ? whatsappSendLabel(send.status, send.provider_message_id) : send.status === "sent" ? "Bheja" : send.status === "pending" ? "Queue me" : send.status === "failed" ? "Fail" : "Chhoda";
+  const label = send.channel === "whatsapp" ? whatsappSendLabel(send.status, send.provider_message_id, send.receipt_status) : send.status === "sent" ? "Bheja" : send.status === "pending" ? "Queue me" : send.status === "failed" ? "Fail" : "Chhoda";
   return (
     <button type="button" onClick={onView} className="text-left">
       <Badge variant={send.status === "sent" ? "default" : send.status === "failed" ? "destructive" : "secondary"}>{label}</Badge>

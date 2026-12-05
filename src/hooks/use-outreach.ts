@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { bestReceiptStatus, type WhatsAppReceipt } from "@/lib/whatsapp-receipts";
 
 export type Audience = "employer" | "supply" | "education";
 export type Channel = "email" | "whatsapp";
@@ -20,6 +21,7 @@ export type SendRow = {
   error: string | null;
   attempts: number;
   provider_message_id: string | null;
+  receipt_status: WhatsAppReceipt["status"] | null;
 };
 
 export type OutreachLead = {
@@ -143,7 +145,32 @@ export const useOutreachLeads = (p: LeadListParams) =>
       if (p.search.trim()) q = q.ilike("company", `%${p.search.trim()}%`);
       const { data, error, count } = await q;
       if (error) throw error;
-      return { rows: (data ?? []) as unknown as OutreachLead[], total: count ?? 0 };
+      const rows = (data ?? []) as unknown as OutreachLead[];
+      const providerMessageIds = [...new Set(rows.flatMap((lead) =>
+        lead.outreach_sends
+          .filter((send) => send.channel === "whatsapp" && send.provider_message_id)
+          .map((send) => send.provider_message_id as string),
+      ))];
+      const { data: receipts, error: receiptsError } = providerMessageIds.length
+        ? await supabase.from("whatsapp_delivery_receipts").select("provider_message_id,status").in("provider_message_id", providerMessageIds)
+        : { data: [], error: null };
+      if (receiptsError) throw receiptsError;
+      const receiptStatuses = new Map<string, string[]>();
+      for (const receipt of receipts ?? []) {
+        receiptStatuses.set(receipt.provider_message_id, [...(receiptStatuses.get(receipt.provider_message_id) ?? []), receipt.status]);
+      }
+      return {
+        rows: rows.map((lead) => ({
+          ...lead,
+          outreach_sends: lead.outreach_sends.map((send) => ({
+            ...send,
+            receipt_status: send.channel === "whatsapp" && send.provider_message_id
+              ? bestReceiptStatus(receiptStatuses.get(send.provider_message_id) ?? [])
+              : null,
+          })),
+        })),
+        total: count ?? 0,
+      };
     },
     refetchInterval: 30000,
   });

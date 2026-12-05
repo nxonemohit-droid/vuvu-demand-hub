@@ -20,7 +20,7 @@ export const SendPreviewSheet = ({ lead, send, onClose }: Props) => (
           <div className="mt-4 space-y-4 text-sm">
             <div className="flex flex-wrap gap-2">
               <Badge variant={send.status === "sent" ? "default" : send.status === "failed" ? "destructive" : "secondary"}>
-                {send.channel === "whatsapp" ? whatsappSendLabel(send.status, send.provider_message_id) : send.status}
+                {send.channel === "whatsapp" ? whatsappSendLabel(send.status, send.provider_message_id, send.receipt_status) : send.status}
               </Badge>
               <span className="text-muted-foreground">
                 {send.sent_at ? `Bheja: ${fmtDate(send.sent_at)}` : `Scheduled: ${fmtDate(send.scheduled_for)}`}
