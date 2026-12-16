@@ -49,3 +49,5 @@
 - [ ] Demand Scout Pro Phase 4: Case study & candidate video sample links — 1-click proof/one-pager link insertion into draft templates
 
 - [x] All email outreach 24x7 (no Mon–Fri / hours limit), ~30–40s gap, all audiences, both engines on
+
+- [x] Connect Clay: query-mode company discovery, caller-scoped lead saving and contact preview/selection; three requirement tests passed and signed-in live search returned 10 companies, saved a lead and fetched contacts.

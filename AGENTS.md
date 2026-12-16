@@ -7,3 +7,4 @@
 - Explicit WhatsApp-only queue tests require an authenticated user and a bounded batch size; preserve approval and audience pause gates and leave normal scheduled processing unchanged.
 - Keep WhatsApp recipient-delivery presentation in a shared utility; an outreach send response or manual send confirmation is not a delivery receipt.
 - Verify WhatsApp callbacks with the connection key, persist deliveries before transactional receipt processing, and retry unfinished events fairly on subsequent webhook traffic; durable receipts correlate by provider ID regardless of send-save arrival order.
+- Clay discovery and contact lookups use authenticated server functions through the connector gateway; use caller-scoped lead writes, preview source-reported contacts before selection, and retain existing providers to avoid changing outreach or spending automatically.

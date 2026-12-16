@@ -14,6 +14,7 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { MARKETS, SECTORS, type LeadKind } from "@/lib/markets";
 import { cn } from "@/lib/utils";
 import { PageHeader } from "@/components/PageHeader";
+import { ClayLeadFinder } from "@/components/ClayLeadFinder";
 
 
 const FAST = MARKETS.filter((m) => m.speed === "fast").map((m) => m.country);
@@ -250,6 +251,8 @@ const FindLeads = () => {
           </div>
         </CardContent>
       </Card>
+
+      <ClayLeadFinder countries={countries} keywords={keywords.split(",").map((word) => word.trim()).filter(Boolean).length ? keywords.split(",").map((word) => word.trim()).filter(Boolean) : kind === "employer" ? sectors : []} kind={kind === "education" ? "education" : "employer"} />
 
       <Card>
         <CardHeader>
